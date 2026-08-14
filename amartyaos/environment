@@ -1,0 +1,29 @@
+# ============================================================
+#              AmartyaOS Environment
+# ============================================================
+#
+# Environment variables and command compatibility settings.
+#
+# ============================================================
+
+
+# ============================================================
+# User-local binaries
+# ============================================================
+
+# Allow user-installed applications and scripts to be
+# executed without specifying their full path.
+
+export PATH="$HOME/.local/bin:$PATH"
+
+
+# ============================================================
+# Command Compatibility
+# ============================================================
+
+# Ubuntu/Debian package `fd-find` installs the executable
+# as `fdfind`. Provide the conventional `fd` command.
+
+if command -v fdfind >/dev/null 2>&1; then
+    alias fd='fdfind'
+fi

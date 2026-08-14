@@ -1,0 +1,30 @@
+# ============================================================
+#              AmartyaOS Command Handler
+# ============================================================
+#
+# Handles commands that ZSH cannot find.
+#
+# Supported special cases currently include:
+#   - AmartyaOS greeting Easter eggs
+#
+# ============================================================
+
+
+# ============================================================
+# Command Not Found Handler
+# ============================================================
+
+command_not_found_handler() {
+
+    # Check whether the entered command is an AmartyaOS
+    # greeting Easter egg.
+    if amartya_greeting "$1"; then
+        return 0
+    fi
+
+
+    # Standard ZSH-style response for unknown commands.
+    echo "zsh: command not found: $1"
+
+    return 127
+}

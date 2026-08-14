@@ -1,0 +1,181 @@
+# ============================================================
+#                    AmartyaOS Aliases
+# ============================================================
+#
+# Common shortcuts and command aliases provided by AmartyaOS.
+#
+# Sections:
+#   Navigation
+#   File Management
+#   Terminal
+#   Editors
+#   Python
+#   Git
+#   APT / Package Management
+#   Disk / System
+#   Network
+#   Utilities
+#   AmartyaOS
+#
+# ============================================================
+
+
+# ============================================================
+# Navigation
+# ============================================================
+
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias CD='cd'
+alias cwd='pwd'
+
+
+# ============================================================
+# File Management
+# ============================================================
+
+alias mkdir='mkdir -pv'
+alias cp='cp -iv'
+alias mv='mv -iv'
+alias rm='rm -Iv'
+
+alias untar='tar -xvf'
+alias untargz='tar -xzvf'
+
+alias tree='eza -T --icons'
+alias ls='eza --icons'
+alias ll='eza -lah --icons'
+
+
+# ============================================================
+# Terminal
+# ============================================================
+
+alias c='clear'
+alias cls='clear'
+alias clear='clear'
+
+alias h='history'
+alias q='exit'
+alias quit='exit'
+alias EXIT='exit'
+
+alias reload='source ~/.zshrc && echo "✓ Zsh Reloaded"'
+
+
+# ============================================================
+# Editors
+# ============================================================
+
+alias edit='nano'
+alias NANO='nano'
+
+
+# ============================================================
+# Python
+# ============================================================
+
+alias py='python3'
+alias pip='pip3'
+
+alias venv='python3 -m venv .venv'
+alias activate='source .venv/bin/activate'
+
+
+# ============================================================
+# Git
+# ============================================================
+
+alias gs='git status'
+alias ga='git add .'
+alias gc='git commit -m'
+alias gp='git push'
+alias gl='git log --oneline --graph --decorate'
+
+
+# ============================================================
+# APT / Package Management
+# ============================================================
+
+alias update='sudo apt update && sudo apt upgrade -y'
+alias fix='sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y'
+
+alias install='sudo apt install'
+alias remove='sudo apt remove'
+alias autoremove='sudo apt autoremove -y'
+
+
+# ============================================================
+# Disk / System
+# ============================================================
+
+alias df='df -h'
+alias du='du -sh'
+
+alias mem='cat /proc/meminfo'
+alias ram='free -h'
+alias cpu='lscpu'
+alias disk='lsblk'
+
+alias ports='ss -tulnp'
+alias path='echo $PATH | tr ":" "\n"'
+alias myip='hostname -I'
+
+
+# ============================================================
+# Network
+# ============================================================
+
+alias net='ping -c 4 8.8.8.8'
+alias publicip='curl ifconfig.me'
+alias ipconfig='myip'
+
+alias weather='curl wttr.in/?0'
+
+
+# ============================================================
+# Utilities
+# ============================================================
+
+alias serve='python3 -m http.server 8000'
+alias open='xdg-open'
+
+alias search='fzf'
+alias fd='fdfind'
+
+alias please='sudo'
+
+
+# ============================================================
+# AmartyaOS
+# ============================================================
+
+alias ABOUT='about'
+alias LS='ls'
+alias CAT='cat'
+alias PWD='pwd'
+alias MKDIR='mkdir'
+alias RM='rm'
+alias MV='mv'
+alias CP='cp'
+alias GREP='grep'
+alias FIND='find'
+alias TOUCH='touch'
+alias CLEAR='clear'
+alias HISTORY='history'
+alias GIT='git'
+alias PYTHON='python3'
+alias PYTHON3='python3'
+alias PIP='pip3'
+
+alias now='date +"%A %d %B %Y %I:%M:%S %p"'
+
+alias clslog='journalctl -p 3 -xb'
+alias usage='du -sh * | sort -h'
+alias big='du -ah . | sort -hr | head -20'
+alias psg='ps aux | grep -i'
+
+alias bashrc='nano ~/.bashrc'
+alias aliases='nano ~/.bash_aliases'
+alias cmd='bash'

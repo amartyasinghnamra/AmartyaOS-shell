@@ -1,0 +1,53 @@
+# ============================================================
+#                    AmartyaOS ZSH Options
+# ============================================================
+#
+# ZSH history, navigation, completion and interactive-shell
+# behavior.
+#
+# ============================================================
+
+
+# ============================================================
+# History
+# ============================================================
+
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+
+# Ignore consecutive duplicate commands.
+setopt HIST_IGNORE_DUPS
+
+# Share command history between active ZSH sessions.
+setopt SHARE_HISTORY
+
+
+# ============================================================
+# Directory Navigation
+# ============================================================
+
+# Allow changing directories by typing the directory name.
+setopt AUTO_CD
+
+# Maintain a directory stack when navigating.
+setopt AUTO_PUSHD
+
+# Do not add duplicate directories to the directory stack.
+setopt PUSHD_IGNORE_DUPS
+
+
+# ============================================================
+# Completion
+# ============================================================
+
+# Initialize ZSH's completion system.
+autoload -Uz compinit
+compinit
+
+# Enable ZSH's color definitions.
+autoload -U colors
+colors
+
+# Display completion choices as an interactive menu.
+zstyle ':completion:*' menu select

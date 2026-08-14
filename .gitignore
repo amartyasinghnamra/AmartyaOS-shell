@@ -1,0 +1,12 @@
+# Zsh generated state
+.zcompdump
+.zcompdump-*
+
+# Local/editor files
+*~
+*.swp
+*.swo
+
+# OS metadata
+.DS_Store
+Thumbs.db

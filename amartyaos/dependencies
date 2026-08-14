@@ -1,0 +1,35 @@
+# ============================================================
+#              AmartyaOS Shell Dependencies
+# ============================================================
+#
+# Runtime dependencies required or used by the AmartyaOS
+# ZSH environment.
+#
+# Format:
+#
+#   command|package
+#
+# The first field is the executable that must exist.
+# The second field is the package name used by the package
+# manager.
+#
+# ============================================================
+
+
+# ============================================================
+# Core shell tools
+# ============================================================
+
+eza|eza
+zoxide|zoxide
+fortune|fortune
+broot|broot
+fdfind|fd-find
+
+
+# ============================================================
+# ZSH integrations
+# ============================================================
+
+zsh-autosuggestions|zsh-autosuggestions
+zsh-syntax-highlighting|zsh-syntax-highlighting
