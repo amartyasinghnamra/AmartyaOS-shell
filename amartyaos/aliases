@@ -46,7 +46,7 @@ alias untargz='tar -xzvf'
 alias tree='eza -T --icons'
 alias ls='eza --icons'
 alias ll='eza -lah --icons'
-
+alias list='ls -l'
 
 # ============================================================
 # Terminal
