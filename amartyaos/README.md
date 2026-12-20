@@ -32,9 +32,10 @@ The current configuration requires the following packages:
 - `broot`
 - `fd-find`
 
-### Ubuntu / Debian
+### Debian-based distributions (APT)
 
-Install the required dependencies with:
+On Debian-based distributions with APT, install the required dependencies
+with:
 
 sudo apt update
 sudo apt install eza zoxide fortune zsh-autosuggestions zsh-syntax-highlighting broot fd-find
