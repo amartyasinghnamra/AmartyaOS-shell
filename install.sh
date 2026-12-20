@@ -7,7 +7,7 @@ set -euo pipefail
 #                         v0.1
 # ============================================================
 #
-# Ubuntu / Debian installer for the AmartyaOS ZSH environment.
+# APT-based Debian derivative installer for the AmartyaOS ZSH environment.
 #
 # Features:
 #   • Dependency detection
@@ -236,42 +236,28 @@ fi
 
 
 # ============================================================
-# Operating System Detection
+# APT Package Manager Detection
+# ============================================================
+#
+# Do not identify distributions by /etc/os-release ID or name.
+# Debian-based distributions use APT even when their IDs differ.
+# Requiring apt-get keeps this installer independent of distro names.
+#
 # ============================================================
 
-if [[ ! -r /etc/os-release ]]; then
+if ! command -v apt-get >/dev/null 2>&1; then
 
-    error "Cannot determine the operating system."
+    error "APT package manager (apt-get) was not found."
+    error "This installer requires an APT-based Debian derivative."
 
     exit 1
 
 fi
 
+PACKAGE_MANAGER="$(command -v apt-get)"
 
-source /etc/os-release
+success "APT package manager detected: $PACKAGE_MANAGER"
 
-
-case "${ID:-}" in
-
-    ubuntu|debian)
-
-        PACKAGE_MANAGER="apt"
-
-        ;;
-
-    *)
-
-        error "This installer currently supports Ubuntu/Debian."
-        error "Detected: ${PRETTY_NAME:-unknown}"
-
-        exit 1
-
-        ;;
-
-esac
-
-
-success "Detected: ${PRETTY_NAME}"
 
 
 # ============================================================
@@ -393,11 +379,11 @@ if (( ${#MISSING_PACKAGES[@]} > 0 )); then
 
                 info "Updating package lists..."
 
-                run sudo apt update
+                run sudo "$PACKAGE_MANAGER" update
 
                 info "Installing dependencies..."
 
-                run sudo apt install -y "${MISSING_PACKAGES[@]}"
+                run sudo "$PACKAGE_MANAGER" install -y "${MISSING_PACKAGES[@]}"
 
                 success "Dependency installation completed."
 
