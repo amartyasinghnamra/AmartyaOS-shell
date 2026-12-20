@@ -1,6 +1,7 @@
 # AmartyaOS Shell
 
-A modular ZSH environment developed for **AmartyaOS**.
+A modular ZSH environment developed for **AmartyaOS** and designed to
+work across Debian-based Linux distributions.
 
 AmartyaOS Shell provides a structured, reproducible ZSH configuration
 with custom aliases, functions, startup UI, command handlers, terminal
@@ -39,8 +40,11 @@ depending on the original developer's home directory.
 
 Supported platforms:
 
--   Ubuntu
--   Debian
+-   Debian-based Linux distributions with the APT package manager
+    (`apt-get`), including Debian, Ubuntu, Linux Mint, Pop!_OS, Zorin OS,
+    Kali Linux, and other APT-based derivatives.
+-   Package availability can vary by distribution release and enabled
+    repositories.
 
 Required shell:
 
@@ -56,8 +60,9 @@ Dependencies:
 -   `zsh-autosuggestions`
 -   `zsh-syntax-highlighting`
 
-The installer automatically checks for these dependencies and can
-install missing packages on supported systems.
+The installer checks for these dependencies and can install missing
+packages through APT on supported systems. It does not rely on a
+distribution name or a hard-coded list of OS IDs.
 
 ------------------------------------------------------------------------
 
