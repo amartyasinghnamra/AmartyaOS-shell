@@ -66,7 +66,7 @@ install missing packages on supported systems.
 Clone the repository:
 
 ``` bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/amartyasinghnamra/AmartyaOS-shell
 cd AmartyaOS-shell
 ```
 
