@@ -98,6 +98,46 @@ After installation:
 source ~/.zshrc
 ```
 
+### Set ZSH as your default shell (optional)
+
+AmartyaOS Shell configures ZSH, but it does **not** change your default
+login shell automatically. You can keep your current shell and start ZSH
+manually whenever you want.
+
+If ZSH is not installed yet, install it first:
+
+``` bash
+sudo apt-get update
+sudo apt-get install zsh
+```
+
+Check that ZSH is available:
+
+``` bash
+command -v zsh
+zsh --version
+```
+
+To make ZSH your default login shell for your user:
+
+``` bash
+chsh -s "$(command -v zsh)"
+```
+
+Enter your user password if prompted, then **log out and log back in**
+(or restart your terminal session). Verify the selected login shell with:
+
+``` bash
+echo "$SHELL"
+```
+
+It should show the path to ZSH, commonly `/usr/bin/zsh`.
+
+> **Note:** Changing the default shell is optional and affects only your
+> user account. The installer does not run `chsh` or change your login
+> shell. If you prefer to keep your current default shell, simply run
+> `zsh` whenever you want to use AmartyaOS Shell.
+
 ------------------------------------------------------------------------
 
 ## Dry Run
